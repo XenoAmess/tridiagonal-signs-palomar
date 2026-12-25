@@ -1,0 +1,738 @@
+version: "v0.4"
+project:
+  name: Extremal Tridiagonal Determinants with Prescribed Sign Counts
+  description: >-
+    Classify the largest and next smaller absolute determinants under
+    fixed sign counts. The proof uses gap residues and an additive loss
+    formula for words in two Fibonacci matrices. It treats all witnesses,
+    the upper range, a sharp endpoint bound and eventual periodicity.
+  authors: [Jin Xu]
+  responsible_maintainers: [Jin Xu]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [15A15, 05A15, 11B39]
+sources:
+  - title: Extremal Tridiagonal Determinants with Prescribed Sign Counts
+    type: article
+    id: 10.5281/zenodo.25627256
+    location: https://doi.org/10.5281/zenodo.25627256
+    relationship: formalizes
+    authors: [Jin Xu]
+    note: Version v1 of the article and the accompanying proofs.
+status:
+  scope: >-
+    The 22 groups in the statement index of version v1, including examples,
+    boundary cases and the numerical totals computed from the formulas.
+    All 170 public Lean theorems are targets. The only proof placeholders
+    are in the independent Challenge required for comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        OpenAI Codex assisted extensively with research, mathematical
+        arguments, writing, the Lean development, testing, statement
+        extraction and verification setup. Lean 4.37.1 and its standard
+        library are the only Lean dependencies.
+  notes: Jin Xu is the responsible maintainer.
+fidelity:
+  divergences: >-
+    Some paper results correspond to several declarations. The integer
+    determinant uses first-row Laplace expansion with zero-based indices.
+    An independent set is a Boolean mask with no adjacent true entries.
+    Binomial coefficients use Pascal's recurrence. The finite totals
+    are checked by evaluating formulas in Lean. No verification of the
+    Python interpreter, execution logs or literature claims is asserted.
+review:
+  status: agent-reviewed
+  notes: Internal checking of the statement mapping and proofs. No external peer review is claimed.
+alignment:
+  namespace: Signs
+  statements:
+    - source: "Auxiliary lemma in Models"
+      lean: Signs.pair_tail
+      module: Solution
+      status: proved
+    - source: "§1 (1), §3 Determinant recurrence and reversal"
+      lean: Signs.pair_cons_value
+      module: Solution
+      status: proved
+    - source: "§1 (1), §3 Determinant recurrence and reversal"
+      lean: Signs.pair_snoc_value
+      module: Solution
+      status: proved
+    - source: "§1 (1), §3 Determinant recurrence and reversal"
+      lean: Signs.pair_reverse_value
+      module: Solution
+      status: proved
+    - source: "§1 (1), §3 Determinant recurrence and reversal"
+      lean: Signs.det_tri_cons
+      module: Solution
+      status: proved
+    - source: "§1 (1), §3 Determinant recurrence and reversal"
+      lean: Signs.determinant_eq
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Models"
+      lean: Signs.mem_masks
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Models"
+      lean: Signs.masks_nodup
+      module: Solution
+      status: proved
+    - source: "§1 (2) Parity of the independent-set intersection on a path"
+      lean: Signs.mem_independentMasks
+      module: Solution
+      status: proved
+    - source: "§1 (2) Parity of the independent-set intersection on a path"
+      lean: Signs.independentMasks_nodup
+      module: Solution
+      status: proved
+    - source: "§1 (2) Parity of the independent-set intersection on a path"
+      lean: Signs.pathSum_cons
+      module: Solution
+      status: proved
+    - source: "§1 (2) Parity of the independent-set intersection on a path"
+      lean: Signs.pathSum_eq
+      module: Solution
+      status: proved
+    - source: "§1 (2) Parity of the independent-set intersection on a path"
+      lean: Signs.determinant_path
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Fib"
+      lean: Signs.f_pos
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Fib"
+      lean: Signs.f_nonneg
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Blocks"
+      lean: Signs.Blocks.symmC
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Matrix rearrangement with both counts fixed"
+      lean: Signs.Blocks.stepX
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Matrix rearrangement with both counts fixed"
+      lean: Signs.Blocks.stepC
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Matrix rearrangement with both counts fixed"
+      lean: Signs.Blocks.gap
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Matrix rearrangement with both counts fixed"
+      lean: Signs.Blocks.fibSum
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Matrix rearrangement with both counts fixed"
+      lean: Signs.Blocks.formula
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Matrix rearrangement with both counts fixed"
+      lean: Signs.block_bound
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Matrix rearrangement with both counts fixed / §2 Example 2.4 The reflected tie at (12,7)"
+      lean: Signs.block_eq
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Matrix rearrangement with both counts fixed"
+      lean: Signs.joint_equality
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Matrix rearrangement with both counts fixed"
+      lean: Signs.coord_bound
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Unequal positive row weights and uniqueness"
+      lean: Signs.weighted_left
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Unequal positive row weights and uniqueness"
+      lean: Signs.weighted_right
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.pad_zero
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.pad_succ
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.pad_plus
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.pad_minus
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.word_plus
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.word_minus
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.decomp
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.coord_plus
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.coord_three
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.rotate
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.pad_same
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.plus_same
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.core_same
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.read_same
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.read_word
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.read_pad
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.core_box
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.core_loss
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.core_run
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.run_positive
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.clean_value
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.bad_bound
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.bits_size
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.bits_count
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Gaps"
+      lean: Signs.complement_count
+      module: Solution
+      status: proved
+    - source: "§5 Lemma 5.1, (13)–(15) Admissible counts, comparisons and reflected indices / §6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.pick_ok
+      module: Solution
+      status: proved
+    - source: "§5 Lemma 5.1, (13)–(15) Admissible counts, comparisons and reflected indices"
+      lean: Signs.cost_small
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (12) Optimal cuts and the parity rule"
+      lean: Signs.betterTwo
+      module: Solution
+      status: proved
+    - source: "§5 Lemma 5.1, (13)–(15) Admissible counts, comparisons and reflected indices / §6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.pick_min
+      module: Solution
+      status: proved
+    - source: "§5 Lemma 5.1, (13)–(15) Admissible counts, comparisons and reflected indices / §2 Example 2.4 The reflected tie at (12,7) / §6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.pick_eq
+      module: Solution
+      status: proved
+    - source: "§2 Theorems 2.1–2.2, §5 The maximum and all maximizing sign words"
+      lean: Signs.no_plus
+      module: Solution
+      status: proved
+    - source: "§2 Theorems 2.1–2.2, §5 The maximum and all maximizing sign words"
+      lean: Signs.one_plus
+      module: Solution
+      status: proved
+    - source: "§2 Theorems 2.1–2.2, §5 The maximum and all maximizing sign words"
+      lean: Signs.two_plus
+      module: Solution
+      status: proved
+    - source: "§5 Lemma 5.1, (13)–(15) Admissible counts, comparisons and reflected indices"
+      lean: Signs.strict_margin
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Extremal"
+      lean: Signs.large
+      module: Solution
+      status: proved
+    - source: "§2 Theorems 2.1–2.2, §5 The maximum and all maximizing sign words"
+      lean: Signs.all_gaps
+      module: Solution
+      status: proved
+    - source: "§2 Theorems 2.1–2.2, §5 The maximum and all maximizing sign words"
+      lean: Signs.classification
+      module: Solution
+      status: proved
+    - source: "§2 Theorems 2.1–2.2, §5 The maximum and all maximizing sign words"
+      lean: Signs.witness_large
+      module: Solution
+      status: proved
+    - source: "§2 Theorems 2.1–2.2, §5 The maximum and all maximizing sign words"
+      lean: Signs.attainable
+      module: Solution
+      status: proved
+    - source: "§1 (1), §3 Determinant recurrence and reversal"
+      lean: Signs.absDet_eq
+      module: Solution
+      status: proved
+    - source: "§2 Theorems 2.1–2.2, §5 The maximum and all maximizing sign words"
+      lean: Signs.main_result
+      module: Solution
+      status: proved
+    - source: "§1 (2) Parity of the independent-set intersection on a path"
+      lean: Signs.path_result
+      module: Solution
+      status: proved
+    - source: "§7 Corollary 7.1 Equality at the Fibonacci upper bound"
+      lean: Signs.fibonacci_ceiling
+      module: Solution
+      status: proved
+    - source: "§2 Example 2.4 The reflected tie at (12,7)"
+      lean: Signs.quota_example
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Lifts"
+      lean: Signs.Lifts.left_inverse
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Lifts"
+      lean: Signs.Lifts.encode_word
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Lifts"
+      lean: Signs.Lifts.size
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Lifts"
+      lean: Signs.Lifts.mem_fill
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Lifts"
+      lean: Signs.Lifts.no_repetition
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound / §2 Corollary 2.3 Complete disjoint fibres and binomial multiplicities"
+      lean: Signs.word_injective
+      module: Solution
+      status: proved
+    - source: "§2 Corollary 2.3 Complete disjoint fibres and binomial multiplicities / §2 Example 2.4 The reflected tie at (12,7) / §4, §6 Example 6.3 Cut examples and the seventeen runners-up at (7,4)"
+      lean: Signs.lifts_length
+      module: Solution
+      status: proved
+    - source: "§2 Corollary 2.3 Complete disjoint fibres and binomial multiplicities"
+      lean: Signs.lifts_nodup
+      module: Solution
+      status: proved
+    - source: "§2 Corollary 2.3 Complete disjoint fibres and binomial multiplicities"
+      lean: Signs.mem_lifts
+      module: Solution
+      status: proved
+    - source: "§2 Corollary 2.3 Complete disjoint fibres and binomial multiplicities / §2 Example 2.4 The reflected tie at (12,7) / §4, §6 Example 6.3 Cut examples and the seventeen runners-up at (7,4)"
+      lean: Signs.lifts_unique
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound / §6 Small quotas Singleton spectra, the small-quota table and a boundary tie"
+      lean: Signs.reduce_gaps
+      module: Solution
+      status: proved
+    - source: "§2 Corollary 2.3 Complete disjoint fibres and binomial multiplicities / §6 Small quotas Singleton spectra, the small-quota table and a boundary tie"
+      lean: Signs.fibre_value
+      module: Solution
+      status: proved
+    - source: "§2 Corollary 2.3 Complete disjoint fibres and binomial multiplicities"
+      lean: Signs.fibre_extremal
+      module: Solution
+      status: proved
+    - source: "§2 Example 2.4 The reflected tie at (12,7)"
+      lean: Signs.example_size
+      module: Solution
+      status: proved
+    - source: "§2 Corollary 2.3 Complete disjoint fibres and binomial multiplicities"
+      lean: Signs.zero_fibre
+      module: Solution
+      status: proved
+    - source: "§7 Theorem 7.2 Least eventual period and its exact onset"
+      lean: Signs.shift
+      module: Solution
+      status: proved
+    - source: "§7 Theorem 7.2 Least eventual period and its exact onset"
+      lean: Signs.tail_period
+      module: Solution
+      status: proved
+    - source: "§7 Theorem 7.2 Least eventual period and its exact onset"
+      lean: Signs.last_jump
+      module: Solution
+      status: proved
+    - source: "§7 Theorem 7.2 Least eventual period and its exact onset"
+      lean: Signs.exact_onset
+      module: Solution
+      status: proved
+    - source: "§7 Theorem 7.2 Least eventual period and its exact onset"
+      lean: Signs.least_period
+      module: Solution
+      status: proved
+    - source: "§1 Stern correspondence Correspondence with Stern insertion"
+      lean: Signs.translate_length
+      module: Solution
+      status: proved
+    - source: "§1 Stern correspondence Correspondence with Stern insertion"
+      lean: Signs.translate_involution
+      module: Solution
+      status: proved
+    - source: "§1 Stern correspondence Correspondence with Stern insertion"
+      lean: Signs.stern_pair
+      module: Solution
+      status: proved
+    - source: "§1 Stern correspondence Correspondence with Stern insertion"
+      lean: Signs.stern_insertion
+      module: Solution
+      status: proved
+    - source: "§4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.penalty_pos
+      module: Solution
+      status: proved
+    - source: "§4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.deficit_nil
+      module: Solution
+      status: proved
+    - source: "§4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.deficit_start
+      module: Solution
+      status: proved
+    - source: "§4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.deficit_P
+      module: Solution
+      status: proved
+    - source: "§4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.deficit_B
+      module: Solution
+      status: proved
+    - source: "§4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.charge_nonneg
+      module: Solution
+      status: proved
+    - source: "§4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.charge_start
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Unequal positive row weights and uniqueness / §4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.charge_switch
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.2 Unequal positive row weights and uniqueness / §4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.deficit_sum
+      module: Solution
+      status: proved
+    - source: "§4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.exact_loss
+      module: Solution
+      status: proved
+    - source: "§6 Small quotas Singleton spectra, the small-quota table and a boundary tie"
+      lean: Signs.sample_table
+      module: Solution
+      status: proved
+    - source: "§6 Small quotas Singleton spectra, the small-quota table and a boundary tie"
+      lean: Signs.sample_word
+      module: Solution
+      status: proved
+    - source: "§6 Small quotas Singleton spectra, the small-quota table and a boundary tie"
+      lean: Signs.absDet_parity
+      module: Solution
+      status: proved
+    - source: "§6 Small quotas Singleton spectra, the small-quota table and a boundary tie"
+      lean: Signs.small_second
+      module: Solution
+      status: proved
+    - source: "§6 Small quotas Singleton spectra, the small-quota table and a boundary tie"
+      lean: Signs.small_tie
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (11) The unique best continuation after a prescribed first run"
+      lean: Signs.sandwich_counts
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (12) Optimal cuts and the parity rule"
+      lean: Signs.split_strict
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses"
+      lean: Signs.available_clean
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses"
+      lean: Signs.lift_available
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (11) The unique best continuation after a prescribed first run"
+      lean: Signs.sandwich_val
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (11) The unique best continuation after a prescribed first run"
+      lean: Signs.turn_max
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (11) The unique best continuation after a prescribed first run"
+      lean: Signs.first_run
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.2 All upper-range words including the length-six exceptions"
+      lean: Signs.band_cost
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.2 All upper-range words including the length-six exceptions"
+      lean: Signs.tri_band
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses"
+      lean: Signs.tri_floor
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.2 All upper-range words including the length-six exceptions"
+      lean: Signs.threshold_gt
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.2 All upper-range words including the length-six exceptions"
+      lean: Signs.block_level
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.2 All upper-range words including the length-six exceptions"
+      lean: Signs.matrix_band
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.2 All upper-range words including the length-six exceptions"
+      lean: Signs.determinant_band
+      module: Solution
+      status: proved
+    - source: "§4, §6 Example 6.3 Cut examples and the seventeen runners-up at (7,4)"
+      lean: Signs.exceptional_tie
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (12) Optimal cuts and the parity rule"
+      lean: Signs.split_difference
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (12) Optimal cuts and the parity rule"
+      lean: Signs.split_two
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (12) Optimal cuts and the parity rule"
+      lean: Signs.split_parity
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (11) The unique best continuation after a prescribed first run"
+      lean: Signs.sandwich_lt
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Runner"
+      lean: Signs.same_block
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (12) Optimal cuts and the parity rule"
+      lean: Signs.compress
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses"
+      lean: Signs.block_top
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses"
+      lean: Signs.dominate
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses"
+      lean: Signs.candidate_floor
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses"
+      lean: Signs.candidate_exists
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses"
+      lean: Signs.below_dominated
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses / §6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint / §4, §6 Example 6.3 Cut examples and the seventeen runners-up at (7,4)"
+      lean: Signs.second_iff
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses / §6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.second_exists
+      module: Solution
+      status: proved
+    - source: "§6 Small quotas Singleton spectra, the small-quota table and a boundary tie"
+      lean: Signs.no_second_zero
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (12) Optimal cuts and the parity rule"
+      lean: Signs.cut_product
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (12) Optimal cuts and the parity rule / §6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses"
+      lean: Signs.cut_value
+      module: Solution
+      status: proved
+    - source: "§4 Corollary 4.3, (12) Optimal cuts and the parity rule / §6 Theorem 6.1, (16) The second distinct magnitude and all its witnesses"
+      lean: Signs.fixed_second
+      module: Solution
+      status: proved
+    - source: "§4, §6 Example 6.3 Cut examples and the seventeen runners-up at (7,4)"
+      lean: Signs.example_cuts
+      module: Solution
+      status: proved
+    - source: "§4 Theorem 4.1, §5 (14) Exact additive loss and decomposition at fixed sign counts"
+      lean: Signs.quota_deficit
+      module: Solution
+      status: proved
+    - source: "§1, end of §4 Changes of letter and the continuant parameter"
+      lean: Signs.Continuant.collapse_two
+      module: Solution
+      status: proved
+    - source: "§1, end of §4 Changes of letter and the continuant parameter"
+      lean: Signs.Continuant.collapse_three
+      module: Solution
+      status: proved
+    - source: "§1, end of §4 Changes of letter and the continuant parameter"
+      lean: Signs.Continuant.one_three
+      module: Solution
+      status: proved
+    - source: "§1, end of §4 Changes of letter and the continuant parameter"
+      lean: Signs.Continuant.two_twos
+      module: Solution
+      status: proved
+    - source: "§1, end of §4 Changes of letter and the continuant parameter"
+      lean: Signs.Continuant.join
+      module: Solution
+      status: proved
+    - source: "§1, end of §4 Changes of letter and the continuant parameter"
+      lean: Signs.Continuant.switch_encoding
+      module: Solution
+      status: proved
+    - source: "§5 Lemma 5.1, (13)–(15) Admissible counts, comparisons and reflected indices / §6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.fib_difference
+      module: Solution
+      status: proved
+    - source: "§5 Lemma 5.1, (13)–(15) Admissible counts, comparisons and reflected indices / §6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.even_cost
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.two_better
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.window_improves
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.window_iff
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.sharp_window
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.1, following Theorem 6.2 The sharp ten-index distance from an endpoint"
+      lean: Signs.sharp_second
+      module: Solution
+      status: proved
+    - source: "§6 Theorem 6.2 All upper-range words including the length-six exceptions"
+      lean: Signs.second_in_band
+      module: Solution
+      status: proved
+    - source: "§4, §6 Example 6.3 Cut examples and the seventeen runners-up at (7,4)"
+      lean: Signs.seventeen
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.exact_rotations
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.initial_vectors
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.insert_three
+      module: Solution
+      status: proved
+    - source: "§2 (3), §3 Lemma 3.1 Gap reduction, feasible residues and the nonclean bound"
+      lean: Signs.residual_feasibility
+      module: Solution
+      status: proved
+    - source: "§2 Theorems 2.1–2.2, §5 The maximum and all maximizing sign words"
+      lean: Signs.explicit_word
+      module: Solution
+      status: proved
+    - source: "§5 Lemma 5.1, (13)–(15) Admissible counts, comparisons and reflected indices"
+      lean: Signs.cost_margin
+      module: Solution
+      status: proved
+    - source: "§5 Lemma 5.1, (13)–(15) Admissible counts, comparisons and reflected indices"
+      lean: Signs.end_costs
+      module: Solution
+      status: proved
+    - source: "§1 (2) Parity of the independent-set intersection on a path"
+      lean: Signs.path_parity_counts
+      module: Solution
+      status: proved
+    - source: "§2 Theorems 2.1–2.2, §5 The maximum and all maximizing sign words"
+      lean: Signs.original_maximizers
+      module: Solution
+      status: proved
+    - source: "§8 numerical checks Finite totals from the formulas and sizes of the test spaces"
+      lean: Signs.census_sizes
+      module: Solution
+      status: proved
+    - source: "§8 numerical checks Finite totals from the formulas and sizes of the test spaces"
+      lean: Signs.census_totals
+      module: Solution
+      status: proved
