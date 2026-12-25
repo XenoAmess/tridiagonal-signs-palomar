@@ -2,8 +2,12 @@
 
 Jin Xu · [Preprint v1](https://doi.org/10.5281/zenodo.25627256) · [ORCID](https://orcid.org/0009-0006-3097-0405)
 
-This MIT-licensed snapshot contains the 24 proof modules from the v1 archive
-without changes. It uses Lean 4.37.1 and Std. Run `lake build Solution` for
+This MIT-licensed snapshot collects the unmodified declaration and proof
+bodies of all 24 modules of the v1 archive in one Lean module. It follows
+the same dependency order as the standalone statements. This lets Lean
+share its generated pattern matchers identically in both compilation units.
+Each named section in Solution corresponds to the original file of that
+name. The project uses Lean 4.37.1 and Std. Run `lake build Solution` for
 the proofs. The comparator checks all 170 public theorems, including the
 auxiliary lemmas. The separate [Challenge](Challenge.lean) has only Std
 as an import. Its placeholders mark the statements to compare. They are
@@ -46,10 +50,10 @@ the formalization and its scope. A preflight is separate from registration.
 
 ## Further lemmas
 
-- [Blocks](Blocks.lean) — `Signs.Blocks.symmC`
-- [Extremal](Extremal.lean) — `Signs.large`
-- [Fib](Fib.lean) — `Signs.f_pos`, `Signs.f_nonneg`
-- [Gaps](Gaps.lean) — `Signs.pad_zero`, `Signs.pad_succ`, `Signs.pad_plus`, `Signs.pad_minus`, `Signs.coord_plus`, `Signs.rotate`, `Signs.pad_same`, `Signs.plus_same`, `Signs.core_same`, `Signs.read_same`, `Signs.read_word`, `Signs.read_pad`, `Signs.run_positive`, `Signs.bits_size`, `Signs.complement_count`
-- [Lifts](Lifts.lean) — `Signs.Lifts.left_inverse`, `Signs.Lifts.encode_word`, `Signs.Lifts.size`, `Signs.Lifts.mem_fill`, `Signs.Lifts.no_repetition`
-- [Models](Models.lean) — `Signs.pair_tail`, `Signs.mem_masks`, `Signs.masks_nodup`
-- [Runner](Runner.lean) — `Signs.same_block`
+- [Blocks](Solution.lean#L297) — `Signs.Blocks.symmC`
+- [Extremal](Solution.lean#L890) — `Signs.large`
+- [Fib](Solution.lean#L271) — `Signs.f_pos`, `Signs.f_nonneg`
+- [Gaps](Solution.lean#L501) — `Signs.pad_zero`, `Signs.pad_succ`, `Signs.pad_plus`, `Signs.pad_minus`, `Signs.coord_plus`, `Signs.rotate`, `Signs.pad_same`, `Signs.plus_same`, `Signs.core_same`, `Signs.read_same`, `Signs.read_word`, `Signs.read_pad`, `Signs.run_positive`, `Signs.bits_size`, `Signs.complement_count`
+- [Lifts](Solution.lean#L1138) — `Signs.Lifts.left_inverse`, `Signs.Lifts.encode_word`, `Signs.Lifts.size`, `Signs.Lifts.mem_fill`, `Signs.Lifts.no_repetition`
+- [Models](Solution.lean#L8) — `Signs.pair_tail`, `Signs.mem_masks`, `Signs.masks_nodup`
+- [Runner](Solution.lean#L2401) — `Signs.same_block`
